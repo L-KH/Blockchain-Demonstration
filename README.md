@@ -1,40 +1,44 @@
-
 # Blockchain Demonstration
 
-A web-based demonstration of blockchain concepts.
-This is a very basic visual introduction to the concepts behind a blockchain.
+A small, local Flask demo that lets you create wallets, sign sample transactions, mine blocks, and inspect the resulting chain. It is intended to illustrate the flow of a blockchain, not to hold real funds or connect to a public network.
 
-# How to use ?
+## Run locally
 
-Create two or more Clients and send a transaction into Node that you create also (can be more than one) submit the transaction of clients and go to Blockchain Node Site to refresh and Mine the transcations. once you mine the block you will check down history of transactions that you have done and also the Node receive 1 of crypto.
-this is the very basic demo that you can do. I will let you discover the rest.
+You need Python 3 and two terminals. From the repository root, create a virtual environment and install the Python dependencies:
 
-![github-small](https://i.imgur.com/CBihcD3.png)
-![github-small](https://i.imgur.com/rA9buH5.png)
-![github-small](https://i.imgur.com/vDMdN5Z.png)
+    python -m venv .venv
+    .venv\Scripts\Activate.ps1       # PowerShell on Windows
+    python -m pip install -r requirements.txt
 
-# FAQ
+On macOS or Linux, activate with source .venv/bin/activate instead. Start the node in the first terminal:
 
-### When or why I would use this?
+    python blockchain/blockchain.py
 
-You should use this if you want to understand altcoins wallet, payment processor, or bitcoin merchant portal in javascript. You might also be interested in why decentralized networks or p2p applications are useful, or what advantages they have; this project seems like a good way to learn about that.
+Start the wallet/client app in the second terminal, using the same virtual environment:
 
+    python blockchain_client/blockchain_client.py
 
-### What is smallest definition of the blockchain ?
+Open http://127.0.0.1:6060 for the client and http://127.0.0.1:5001 for the node. Both apps bind to your local machine by default.
 
-Blockchain is a distributed, decentralized, public ledger.
+## Try the demo
 
+1. In the client, select **Wallet Generator** and generate two sample wallets. Keep their public and private keys in your local session.
+2. Select **Make Transaction**. Use the first wallet as sender, the second wallet as recipient, and the node URL http://127.0.0.1:5001. Sign and submit a sample amount.
+3. Open the node at http://127.0.0.1:5001 and mine a block. The node includes the pending transaction and a demo mining reward.
+4. Return to the client and select **View Transactions** to inspect the chain.
 
-### What is the block chain actually for?
+The node stores its chain in memory; restarting it resets the demo. You can launch extra nodes with the --port option and use the node's **Configure** page to register their addresses.
 
-blockchain is only for "storing" the transaction history and "chain" or link them together using cryptography and in coins such as bitcoin by doing "work" hence the term proof of work. so blockchain only works as the public immutable ledger that only grows. the "authorization" happens by the user when they provide a digital signature.
+## What this demonstrates
 
+- RSA keys and signed sample transactions
+- Pending transactions, blocks, hashes, and a simplified proof-of-work loop
+- A node view, a wallet/client view, and optional multiple local nodes
 
-### Why the hell should I care about the blockchain?
+This is teaching code with deliberately low mining difficulty and legacy cryptography. Never use real private keys or real assets with it.
 
-Blockchain facilitates trade over a network. Imagine a metal as scarce as gold with a magical property of "can be transported over a communications channel". This has implications with respect to individual rights, the world economy, and the way we monetize and transfer value at a level higher than bartering directly for goods.
+## Screenshots
 
-
-
------------------------------------------------------------------
-Give a ⭐️ if this project helped you!
+![Wallet generator](https://i.imgur.com/CBihcD3.png)
+![Transaction form](https://i.imgur.com/rA9buH5.png)
+![Node view](https://i.imgur.com/vDMdN5Z.png)
