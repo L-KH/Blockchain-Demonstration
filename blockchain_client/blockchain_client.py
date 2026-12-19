@@ -68,7 +68,7 @@ def make_transaction():
 
 @app.route('/view/transactions')
 def view_transactions():
-    return render_template('view_transactions.html')
+    return render_template('view_transaction.html')
 
 
 @app.route('/wallet/new')
